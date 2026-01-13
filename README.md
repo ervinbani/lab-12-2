@@ -76,5 +76,3 @@ If you'd like, I can restart the server and run the endpoint test now.
 
     - `const language = req.query.language || 'en';`
     - `const response = await apiClient.get('/random', { params: { language } });`
-
-  - Return a 400 error for unsupported languages and document supported values in the README.
