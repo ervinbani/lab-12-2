@@ -1,21 +1,14 @@
 const express = require("express");
-const axios = require("axios");
+const apiClient = require("./apiClient");
+require("dotenv").config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const port = process.env.PORT || 3001;
 
 app.get("/api/fun-fact", async (req, res) => {
   try {
-    const response = await axios.get(
-      "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en"
-    );
-    const factText = response && response.data && response.data.text;
-
-    if (!factText) {
-      return res.status(500).json({ error: "Could not fetch fun fact" });
-    }
-
-    return res.json({ fact: factText });
+    const response = await apiClient.get("/random");
+    return res.json({ fact: response.data.text });
   } catch (error) {
     console.error(
       "Error fetching fun fact:",
@@ -25,6 +18,6 @@ app.get("/api/fun-fact", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
+app.listen(port, () => {
+  console.log(`Server listening on port ${port}`);
 });
